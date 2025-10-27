@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🌟 Nebulók 3.0 - Csoportképző</title>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;900&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Általános stílusok és ClassDojo hangulat */
+        body { 
+            font-family: 'Nunito', sans-serif; 
+            margin: 0; 
+            padding: 20px 0;
+            background-color: #f7f7f9; /* Nagyon világos háttér */
+            color: #333;
+            text-align: center;
+        }
+
+        .kontener {
+            width: 95%;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 30px;
+            background-color: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        h1 {
+            color: #673AB7; /* Lila kiemelés */
+            font-weight: 900;
+            font-size: 2.5em;
+            margin-bottom: 20px;
+        }
+
+        /* Navigációs/Fül stílus */
+        .nav-tabs {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #ddd;
+        }
+
+        .nav-link {
+            padding: 10px 20px;
+            color: #999;
+            text-decoration: none;
+            font-weight: 700;
+            border-bottom: 3px solid transparent;
+            margin: 0 5px;
+            transition: all 0.3s;
+        }
+        .nav-link.active {
+            color: #673AB7; /* Lila aktív szín */
+            border-bottom-color: #673AB7;
+        }
+        
+        /* Bevitel */
+        textarea { 
+            width: 90%; 
+            max-width: 600px;
+            height: 100px; 
+            margin-bottom: 15px; 
+            padding: 10px; 
+            border: 1px solid #ccc; 
+            border-radius: 8px;
+            resize: vertical;
+        }
+
+        /* Gombok és űrlap elemek */
+        button, input[type="number"] {
+            padding: 10px 18px; 
+            margin: 5px 5px 5px 0; 
+            cursor: pointer; 
+            background-color: #2196F3; /* Kék gomb */
+            color: white; 
+            border: none; 
+            border-radius: 20px; /* Lekerekített gombok */
+            font-weight: bold;
+            transition: background-color 0.2s, transform 0.1s;
+        }
+
+        button:hover { 
+            background-color: #1976D2; 
+            transform: translateY(-1px);
+        }
+
+        input[type="number"] { 
+            width: 50px; 
+            padding: 8px;
+            border-radius: 8px;
+            background-color: #fff;
+            color: #333;
+            border: 1px solid #ccc;
+        }
+
+        /* Diák kártya stílusok (megjelenítés) */
+        #diakLista, #randomKivalasztott {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 20px;
+            padding: 10px;
+        }
+
+        .diak-kartya {
+            width: 100px;
+            padding: 10px;
+            background-color: #fff;
+            border-radius: 10px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            transition: transform 0.2s;
+        }
+        .diak-kartya:hover {
+             box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        .diak-ikon {
+            font-size: 3em;
+            display: block;
+            margin-bottom: 5px;
+            line-height: 1;
+        }
+        
+        /* Csoport eredmények */
+        #csoportEredmenyek {
+            text-align: left;
+            margin-top: 20px;
+        }
+        
+        .csoport { 
+            margin-bottom: 15px; 
+            padding: 15px; 
+            background-color: #E8F5E9; /* Nagyon világoszöld */
+            border-left: 5px solid #4CAF50;
+            border-radius: 8px; 
+        }
+
+        .csoport h4 { 
+            color: #388E3C;
+            margin-top: 0; 
+            margin-bottom: 10px;
+        }
+        
+        .csoport ul {
+            list-style: none;
+            padding: 0;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        
+        .csoport ul li {
+            background-color: #C8E6C9; 
+            padding: 5px 10px;
+            border-radius: 15px;
+            font-size: 0.9em;
+        }
+
+        hr { border: 0; height: 1px; background-color: #eee; margin: 25px 0; }
+    </style>
+</head>
+<body>
+
+    <div class="kontener">
+        <h1>🌟 Nebulók 3.0</h1>
+
+        <div class="nav-tabs">
+            <a href="#" class="nav-link active">Students</a>
+            <a href="#" class="nav-link">Groups</a>
+        </div>
+
+        <p>Írja be a diákok neveit, minden nevet **új sorba**:</p>
+        <textarea id="diakNevek" placeholder="Példa:
+  Pteró
+  Stegó
+  T-Rex
+  ..."></textarea>
+        <button onclick="diakokBeolvasasa()">✅ Nevek Betöltése</button>
+        
+        <hr>
+
+        <div id="funkciok" style="display: none;">
+            <h2>Csoportképző Funkciók</h2>
+            
+            <button onclick="randomSorrend()">🔀 Random Sorrend</button>
+            
+            <button onclick="randomDiakKivalasztasa()">⭐ Random Diák Kiválasztása</button>
+            
+            <div style="margin-top: 15px;">
+                <label for="csoportletszam">Csoportméret (Fő/Csoport):</label>
+                <input type="number" id="csoportletszam" min="1" value="4">
+                <button onclick="csoportokAlakitasa()">👥 Csoportok Képzése</button>
+            </div>
+        </div>
+        
+        <hr>
+        
+        <h2>Eredmények</h2>
+        <div id="eredmenyek">
+            <p>Töltse be a diákneveket a funkciók használatához!</p>
+        </div>
+    </div>
+
+    <script>
+        let diakok = [];
+        // Szörny/állat/kedves ikonok listája
+        const ikonok = ["🐸", "🦊", "🐻", "🦄", "🐷", "🐼", "🦖", "🐳", "🐵", "🦁", "🐢", "🐧", "🦉", "🐰", "🐱", "🐶"];
+
+        // Függvény a random ikon kiválasztására
+        function getRandomIkon() {
+            const randomIndex = Math.floor(Math.random() * ikonok.length);
+            return ikonok[randomIndex];
+        }
+
+        function diakokBeolvasasa() {
+            const szoveg = document.getElementById('diakNevek').value;
+            const betoltottNevek = szoveg.split('\n').map(nev => nev.trim()).filter(nev => nev.length > 0);
+            
+            // Létrehozzuk a diák objektumokat névvel és random ikonnal
+            diakok = betoltottNevek.map(nev => ({
+                nev: nev,
+                ikon: getRandomIkon()
+            }));
+
+            const eredmenyDiv = document.getElementById('eredmenyek');
+            const funkciokDiv = document.getElementById('funkciok');
+
+            if (diakok.length > 0) {
+                eredmenyDiv.innerHTML = `<p><strong>Sikeresen betöltve ${diakok.length} diák!</strong></p><div id="diakLista"></div>`;
+                funkciokDiv.style.display = 'block';
+                
+                // Diákok kártyáinak megjelenítése betöltéskor
+                megjelenitDiakKartyakat(diakok, 'diakLista');
+            } else {
+                eredmenyDiv.innerHTML = `<p>Kérem, adja meg a diákneveket.</p>`;
+                funkciokDiv.style.display = 'none';
+            }
+        }
+        
+        // Függvény a diák kártyák megjelenítésére
+        function megjelenitDiakKartyakat(lista, targetId) {
+            const targetDiv = document.getElementById(targetId);
+            targetDiv.innerHTML = lista.map(diak => `
+                <div class="diak-kartya">
+                    <span class="diak-ikon">${diak.ikon}</span>
+                    <div>${diak.nev}</div>
+                </div>
+            `).join('');
+        }
+
+        // Fisher-Yates (Knuth) shuffle algoritmus - diák objektumokra
+        function keveres(array) {
+            let currentIndex = array.length, randomIndex;
+            while (currentIndex !== 0) {
+                randomIndex = Math.floor(Math.random() * currentIndex);
+                currentIndex--;
+                [array[currentIndex], array[randomIndex]] = [
+                    array[randomIndex], array[currentIndex]
+                ];
+            }
+            return array;
+        }
+
+        // 1. Diákok random sorrendbe tétele
+        function randomSorrend() {
+            if (diakok.length === 0) return;
+            
+            // Készítünk egy másolatot a keveréshez
+            const kevertDiakok = keveres([...diakok]); 
+            
+            const eredmenyDiv = document.getElementById('eredmenyek');
+            eredmenyDiv.innerHTML = `<h3>🔀 Random Sorrend</h3>
+                                     <div id="diakLista"></div>`;
+            megjelenitDiakKartyakat(kevertDiakok, 'diakLista');
+        }
+
+        // 2. Random diák kiválasztása
+        function randomDiakKivalasztasa() {
+            if (diakok.length === 0) return;
+            
+            const randomIndex = Math.floor(Math.random() * diakok.length);
+            const randomDiak = diakok[randomIndex];
+            
+            const eredmenyDiv = document.getElementById('eredmenyek');
+            eredmenyDiv.innerHTML = `<h3>⭐ Random Kiválasztott Diák</h3>
+                                     <div id="randomKivalasztott"></div>
+                                     <p><strong>A kiválasztott: ${randomDiak.nev}</strong></p>`;
+            megjelenitDiakKartyakat([randomDiak], 'randomKivalasztott');
+        }
+
+        // 3. Csoportok alakítása
+        function csoportokAlakitasa() {
+            if (diakok.length === 0) return;
+            
+            const letszamInput = document.getElementById('csoportletszam');
+            const csoportLetszam = parseInt(letszamInput.value, 10);
+
+            if (isNaN(csoportLetszam) || csoportLetszam < 1) {
+                alert("Kérem érvényes csoportlétszámot adjon meg (min. 1).");
+                return;
+            }
+
+            const kevertDiakok = keveres([...diakok]); 
+            
+            let csoportok = [];
+            for (let i = 0; i < kevertDiakok.length; i += csoportLetszam) {
+                const csoport = kevertDiakok.slice(i, i + csoportLetszam);
+                csoportok.push(csoport);
+            }
+
+            const eredmenyDiv = document.getElementById('eredmenyek');
+            eredmenyDiv.innerHTML = `<h3>👥 Csoportok Képzése (${csoportLetszam} fős)</h3>
+                                     <div id="csoportEredmenyek"></div>`;
+
+            const csoportEredmenyDiv = document.getElementById('csoportEredmenyek');
+            csoportok.forEach((csoport, index) => {
+                csoportEredmenyDiv.innerHTML += `
+                    <div class="csoport">
+                        <h4>Csoport ${index + 1} (${csoport.length} fő)</h4>
+                        <ul>
+                            ${csoport.map(diak => `<li>${diak.ikon} ${diak.nev}</li>`).join('')}
+                        </ul>
+                    </div>
+                `;
+            });
+        }
+    </script>
+
+</body>
+</html>
